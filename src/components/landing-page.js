@@ -3,7 +3,6 @@
 import { useState, useRef } from "react"
 import { Button } from "./ui/button"
 import {
-  UserRound,
   ArrowRight,
   Sparkles,
   CloudDownload,
@@ -16,6 +15,7 @@ import {
   CheckCircle,
 } from "lucide-react"
 import AuthScreen from "./auth-screen"
+import { LOGO_PATH } from "../constants"
 
 const templates = [
   { id: "classic", name: "Classic Glass", img: "/placeholder.svg?height=320&width=560" },
@@ -34,122 +34,68 @@ export default function LandingPage() {
   const scrollToFeatures = () => featuresRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      {/* Hero */}
-      <header className="relative overflow-hidden">
-        {/* Modern background shapes and overlay */}
-        <div className="absolute inset-0 z-0 pointer-events-none hidden md:block">
-          <div
-            style={{
-              position: "absolute",
-              top: "-120px",
-              left: "-80px",
-              width: "520px",
-              height: "320px",
-              borderRadius: "120px",
-              background: "linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)))",
-              opacity: 0.13,
-              filter: "blur(8px)",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              bottom: "-100px",
-              right: "-120px",
-              width: "400px",
-              height: "240px",
-              borderRadius: "100px",
-              background: "linear-gradient(90deg, hsl(var(--secondary)), hsl(var(--accent)))",
-              opacity: 0.10,
-              filter: "blur(10px)",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              top: "40%",
-              left: "60%",
-              width: "180px",
-              height: "180px",
-              borderRadius: "50%",
-              background: "hsl(var(--accent))",
-              opacity: 0.07,
-              filter: "blur(6px)",
-            }}
-          />
+    <div className="page-shell">
+      {/* Navigation Bar */}
+      <nav className="container flex items-center justify-between py-4 px-6 bg-gradient-to-r from-primary via-accent to-secondary shadow-lg rounded-xl mb-6">
+        <div className="flex items-center gap-3">
+          <img src={LOGO_PATH} alt="SwiftCV Logo" className="h-10 w-10 object-contain" />
+          <span className="text-xl font-extrabold text-primary-foreground tracking-tight">SwiftCV Builder</span>
         </div>
-        <div className="relative bg-gradient-to-r from-primary via-accent to-secondary py-16 px-4 flex flex-col items-center justify-center shadow-md hero-grid">
-          {/* Soft overlay for depth */}
-          <div className="absolute inset-0 z-0 pointer-events-none" style={{
-            background: "linear-gradient(180deg, rgba(255,255,255,0.12) 0%, transparent 80%)"
-          }} />
+        <div className="hidden md:flex items-center gap-6 text-primary-foreground font-medium">
+          <a href="#features" className="hover:underline">Features</a>
+          <a href="#templates" className="hover:underline">Templates</a>
+          <a href="#how" className="hover:underline">How it works</a>
+          <a href="#testimonials" className="hover:underline">Testimonials</a>
+        </div>
+        <Button
+          className="px-6 py-2 rounded-full font-bold bg-gradient-to-r from-primary via-accent to-secondary text-primary-foreground shine"
+          onClick={() => setShowAuth(true)}
+        >
+          Get Started <ArrowRight className="h-5 w-5 ml-2" />
+        </Button>
+      </nav>
 
-          {/* Freemium banner */}
-          <div className="relative z-10 mb-4">
-            <div className="inline-flex items-center gap-2 rounded-full border bg-white/20 dark:bg-zinc-900/40 text-primary-foreground px-4 py-2 backdrop-blur badge-pulse shadow-md">
-              <Sparkles className="h-4 w-4" />
-              <span className="text-sm font-semibold">Limited-time Freemium: All templates + Cloud saving free</span>
-              <Clock3 className="h-4 w-4" />
+      {/* Hero Section */}
+      <section className="brand-hero mb-8">
+        <div className="brand-hero__bg">
+          <div className="shape shape--pill float-a" />
+          <div className="shape shape--blob float-b" />
+          <div className="shape shape--ring float-c" />
+        </div>
+        <div className="brand-hero__content text-center">
+          <img src={LOGO_PATH} alt="SwiftCV Logo" className="h-20 w-20 mb-6 mx-auto object-contain" />
+          <h1 className="title text-5xl md:text-6xl font-extrabold tracking-tight drop-shadow-lg leading-tight mb-4">
+            The fastest, easiest, and most beautiful way to create a professional CV.
+          </h1>
+          <p className="subtitle text-lg md:text-2xl font-medium mb-6">
+            Design, preview, and save your resume in seconds. Choose from stunning templates, save to the cloud, and export to PDF with a single click.
+          </p>
+          <Button
+            className="px-10 py-4 text-xl font-bold rounded-full shadow-lg bg-gradient-to-r from-primary via-accent to-secondary text-primary-foreground shine"
+            onClick={() => setShowAuth(true)}
+          >
+            Get Started <ArrowRight className="h-6 w-6 ml-2" />
+          </Button>
+          <div className="mt-8 flex items-center justify-center gap-6 text-primary-foreground/85 text-base flex-wrap">
+            <div className="inline-flex items-center gap-1">
+              <Star className="h-5 w-5" />
+              <Star className="h-5 w-5" />
+              <Star className="h-5 w-5" />
+              <Star className="h-5 w-5" />
+              <Star className="h-5 w-5" />
+              <span className="font-semibold ml-1">Loved by job seekers</span>
             </div>
-          </div>
-
-
-
-          {/* Logo and Brand Mark */}
-          <div className="relative z-10 flex flex-col items-center w-full max-w-4xl mx-auto text-center">
-            <div className="bg-white/90 dark:bg-zinc-900/90 rounded-full p-4 shadow-lg mb-4 border-4 border-accent">
-              <img src="../Img/LOGO.png " alt="SwiftCV Logo" className="h-12 w-12" />
-            </div>
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-primary-foreground drop-shadow-lg leading-[1.1]">
-              SwiftCV Builder
-            </h1>
-            <p className="mt-4 text-lg md:text-2xl text-primary-foreground/90 font-medium max-w-2xl mx-auto">
-              The fastest, easiest, and most beautiful way to create a professional CV that gets noticed.
-            </p>
-            <p className="mt-2 text-md text-primary-foreground/80 max-w-xl mx-auto">
-              Design, preview, and save your resume in seconds. Choose from stunning templates, save to the cloud, and
-              export to PDF with a single click. No signup required to start.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                className="px-8 py-4 text-lg font-bold rounded-full shadow-lg bg-gradient-to-r from-primary via-accent to-secondary text-primary-foreground shine"
-                onClick={() => setShowAuth(true)}
-              >
-                Get Started <ArrowRight className="h-5 w-5 ml-2" />
-              </Button>
-              <Button
-                variant="outline"
-                className="px-6 py-3 rounded-full bg-white/20 text-primary-foreground hover:brightness-110 hover:scale-105 transition-all"
-                onClick={scrollToFeatures}
-              >
-                Preview Features
-              </Button>
-            </div>
-
-            {/* Trust row */}
-            <div className="mt-6 flex items-center justify-center gap-4 text-primary-foreground/85 text-sm flex-wrap">
-              <div className="inline-flex items-center gap-1">
-                <Star className="h-4 w-4" />
-                <Star className="h-4 w-4" />
-                <Star className="h-4 w-4" />
-                <Star className="h-4 w-4" />
-                <Star className="h-4 w-4" />
-                <span className="font-semibold ml-1">Loved by job seekers</span>
-              </div>
-              <span>•</span>
-              <div className="inline-flex items-center gap-1">
-                <ShieldCheck className="h-4 w-4" />
-                <span>Privacy-first, you control your data</span>
-              </div>
+            <span>•</span>
+            <div className="inline-flex items-center gap-1">
+              <ShieldCheck className="h-5 w-5" />
+              <span>Privacy-first, you control your data</span>
             </div>
           </div>
         </div>
-      </header>
+      </section>
 
       {/* Feature Highlights */}
-      <section ref={featuresRef} className="container mx-auto py-16 px-4 grid gap-10 md:grid-cols-3 animate-in">
+      <section id="features" ref={featuresRef} className="container py-16 px-4 grid gap-8 md:grid-cols-3">
         <FeatureCard
           icon={<Sparkles className="h-8 w-8 text-primary" />}
           title="Build in Minutes"
@@ -168,7 +114,7 @@ export default function LandingPage() {
       </section>
 
       {/* Template Gallery Strip */}
-      <section className="container mx-auto px-4 pb-4">
+      <section id="templates" className="container px-4 pb-4">
         <div className="flex items-center justify-between gap-3 mb-4">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Templates that impress</h2>
           <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
@@ -191,9 +137,9 @@ export default function LandingPage() {
       </section>
 
       {/* How it works */}
-      <section className="container mx-auto py-12 px-4">
+      <section id="how" className="container py-12 px-4">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">How it works</h2>
-        <div className="grid gap-8 md:grid-cols-3 animate-in">
+        <div className="grid gap-8 md:grid-cols-3">
           <HowStep
             icon={<Layers className="h-7 w-7 text-primary" />}
             title="1. Add your details"
@@ -213,11 +159,11 @@ export default function LandingPage() {
       </section>
 
       {/* Freemium CTA */}
-      <section className="container mx-auto py-10 px-4">
-        <div className="rounded-2xl p-6 md:p-8 border elevated spotlight">
+      <section className="container py-10 px-4">
+        <div className="rounded-2xl p-6 md:p-8 border elevated spotlight bg-card shadow-lg">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs text-muted-foreground">
+              <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs text-muted-foreground bg-muted">
                 <Sparkles className="h-3.5 w-3.5" />
                 Limited-time offer
               </div>
@@ -254,9 +200,9 @@ export default function LandingPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="container mx-auto py-12 px-4">
+      <section id="testimonials" className="container py-12 px-4">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">What users say</h2>
-        <div className="grid gap-8 md:grid-cols-2 animate-in">
+        <div className="grid gap-8 md:grid-cols-2">
           <Testimonial
             name="Ayesha K."
             quote="SwiftCV Builder made my resume look professional and modern. The live preview is a game changer!"
@@ -269,7 +215,7 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="mt-auto py-10 text-center text-muted-foreground text-sm">
+      <footer className="container py-10 text-center text-muted-foreground text-sm">
         © {new Date().getFullYear()} SwiftCV Builder. Crafted for your career success.
       </footer>
     </div>
@@ -278,7 +224,7 @@ export default function LandingPage() {
 
 function FeatureCard({ icon, title, desc }) {
   return (
-    <div className="rounded-xl bg-card shadow-md p-8 flex flex-col items-center text-center hover:shadow-lg transition-all pop-in">
+    <div className="rounded-xl bg-card shadow-lg p-8 flex flex-col items-center text-center hover:shadow-xl transition-all pop-in">
       <span className="mb-3">{icon}</span>
       <h3 className="text-xl font-bold mb-2">{title}</h3>
       <p className="text-muted-foreground">{desc}</p>
@@ -288,7 +234,7 @@ function FeatureCard({ icon, title, desc }) {
 
 function HowStep({ icon, title, desc }) {
   return (
-    <div className="bg-muted rounded-xl p-6 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-all pop-in">
+    <div className="bg-muted rounded-xl p-6 flex flex-col items-center text-center shadow-md hover:shadow-lg transition-all pop-in">
       <span className="mb-2">{icon}</span>
       <h4 className="font-semibold text-lg mb-1">{title}</h4>
       <p className="text-muted-foreground">{desc}</p>
@@ -298,7 +244,7 @@ function HowStep({ icon, title, desc }) {
 
 function Testimonial({ name, quote }) {
   return (
-    <div className="bg-card rounded-xl p-6 shadow-md flex flex-col gap-2 hover:shadow-lg transition-all">
+    <div className="bg-card rounded-xl p-6 shadow-lg flex flex-col gap-2 hover:shadow-xl transition-all">
       <div className="flex items-center gap-2">
         <Star className="text-secondary h-5 w-5" />
         <Star className="text-secondary h-5 w-5" />

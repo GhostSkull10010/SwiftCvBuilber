@@ -19,6 +19,7 @@ import CVManager from "./components/cv-manager"
 import { useAuth } from "./hooks/use-auth"
 import { createResume, updateResume } from "./firebase"
 import LandingPage from "./components/landing-page"
+import { LOGO_PATH } from "./constants"
 
 const LOCAL_KEY = "cv_builder_form_v3"
 const TEMPLATE_KEY = "cv_builder_template_v3"

@@ -6,8 +6,16 @@ function Card({ className, ...props }) {
 function CardHeader({ className, ...props }) {
   return <div className={cn("flex flex-col space-y-1.5 p-6", className)} {...props} />
 }
-function CardTitle({ className, ...props }) {
-  return <h3 className={cn("text-lg font-semibold leading-none tracking-tight", className)} {...props} />
+function CardTitle({ className, children, ...props }) {
+  return (
+    <h3
+      className={cn("text-lg font-semibold leading-none tracking-tight", className)}
+      aria-label={typeof children === "string" ? children : undefined}
+      {...props}
+    >
+      {children}
+    </h3>
+  )
 }
 function CardDescription({ className, ...props }) {
   return <p className={cn("text-sm text-muted-foreground", className)} {...props} />

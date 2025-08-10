@@ -7,6 +7,7 @@ import { Button } from "./ui/button"
 import { Separator } from "./ui/separator"
 import { ChromeIcon as Google, UserRound, LogIn, UserPlus, Sparkles } from "lucide-react"
 import { signInWithGooglePopup, signInWithEmail, signUpWithEmail } from "../firebase"
+import { LOGO_PATH } from "../constants"
 
 export default function AuthScreen() {
   const [emailIn, setEmailIn] = useState("")
